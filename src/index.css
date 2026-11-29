@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ink: #0A2A23;
+  --color-surface: #FFFFFF;
+  --color-page: #F6FAFB;
+  --color-sky-500: #4F88A7;
+  --color-sky-300: #8BB0BF;
+  --color-sky-100: #C7E4F1;
+  --color-lime-400: #D3FE8B;
+  --color-lime-100: #F1F7BC;
+  --color-on-lime: #0F2D00;
+  --color-terracotta: #CA6C2B;
+  --color-olive: #5A6B2A;
+  --color-aqi-good: #BFF26B;
+  --color-aqi-moderate: #F2D56B;
+  --color-aqi-usg: #E8923F;
+  --color-aqi-unhealthy: #CA5A32;
+  --color-aqi-very-unhealthy: #8E3A5C;
+  --color-aqi-hazardous: #5B1A2E;
+  --shadow-card: 0 8px 24px rgba(10, 42, 35, 0.12);
+  --shadow-card-hover: 0 16px 40px rgba(10, 42, 35, 0.18), 0 4px 12px rgba(79, 136, 167, 0.25);
+}
+
+@layer base {
+  html {
+    font-family: 'Outfit', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+  }
+}
+
+.eyebrow {
+  font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@layer components {
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid transparent;
+    box-shadow: var(--shadow-card);
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card-interactive:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: #D3FE8B;
+    }
+
+    .card-interactive:focus-within:hover {
+      transform: none;
+    }
+  }
+
+  .card-interactive:active {
+    transform: translateY(-1px);
+  }
+
+  .card-interactive:focus-within:active {
+    transform: none;
+  }
+
+  .card-interactive:focus-visible {
+    outline: 2px solid #D3FE8B;
+    outline-offset: 2px;
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .card-interactive:hover,
+    .card-interactive:active {
+      transition: none;
+      transform: none;
+    }
+  }
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0A2A23 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .card,
+  .print-sheet {
+    background: #ffffff !important;
+    color: #0A2A23 !important;
+    border: 1px solid #0A2A23 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    break-inside: avoid;
+  }
+}
